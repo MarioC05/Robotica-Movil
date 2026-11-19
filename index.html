@@ -16,6 +16,7 @@
         <li><a href="#practica1">P1. Basic Vacuum Cleaner</a></li>
         <li><a href="#practica2">P2. Visual Follow Line</a></li>
         <li><a href="#practica3">P3. Obstacle Avoidance</a></li>
+        <li><a href="#practica4">P4. Global Navigation</a></li>
     </ul>
     
     <h2 id="practica1">P1. Basic Vacuum Cleaner</h2>
@@ -138,6 +139,36 @@
     <h3>Video</h3>
     <video controls width="800">
         <source src="Videos/obstacle.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+    </video>
+    <h2 id="practica4">P4. Obastacle Avoidance</h2>
+    <h3>Objetivos</h3>
+    <p>
+        En esta práctica debemos usar navegación global para guiar un taxi a cualquier punto de la ciudad de una manera eficiente. Para ello implementaremos un algoritmo gpp (gradient path planning) además de
+        restricciones adicionales para asegurar que el coche llega a su destino sin peligro.
+    </p>
+    <h3>Solución propuesta</h3>
+    <p>
+        Para elegir el objetivo del coche, clickearemos en el mapa, y, una vez elegido el objetivo, generaremos una matriz de valores para guiar el coche. Usando un PID, el coche se moverá a la casilla adyacente con
+        menor valor. Esto lo conducirá a la casilla objetivo, que será la de menor valor de todo el grid. Estos son los dos criterios para generar el grid:
+    </p>  
+    <p>
+        <b>-PROXIMIDAD</b>: Tomando como base la casilla objetivo, que tendrá un valor 0, vamos incrementando su valor a medida que nos alejamos. Si son casillas adyacentes, aumentamos 1, y si son diagonales, 1.44. Si
+        son obstáculos, le pondremos un valor enorme, para asegurarnos que no pasamos por él. La expansión se realizará a partir de las casillas que no sean obstáculos, para asegurarnos que los valores representan
+        realmente la facilidad del coche en llegar a esa casilla. Este es el criterio que hace que el coche que se dirija al objetivo. 
+    </p>  
+    <p>
+        <b>-OBSTACULOS</b>: Para evitar que el coche se acerque demasiado a las paredes, modificamos las casillas próximas a obstáculos, aumentando su valor para que el coche no se acerque a ellas. La froma de expansión
+        tiene forma de rombo en vez de una cuadrada, para así poder girar en las esquinas de froma más eficiente.
+    </p>  
+    <p>
+        El inconveniente principal de este algoritmo reside en que, al tener el coche dinámica ackerman y no ser holonómico, no siempre va a poder moverse a la siguiente casilla directamente. Para solucionar este
+        problema, miramos en todo momento cual es la casilla dónde se encuentra el coche, y actualizar en todo momento la casilla objetivo. Así, aunque no nos movamos directamente a la próxima casilla, minetras nos
+        movamos hacia ella nos aseguramos movernos por casillas descendientes, para así llegar finalmente al objetivo, anque técnicamente no haya sido por la ruta más óptima.
+    </p>
+    <h3>Video</h3>
+    <video controls width="800">
+        <source src="Videos/gpp.mp4" type="gpp/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 </body>
