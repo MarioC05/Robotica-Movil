@@ -17,6 +17,7 @@
         <li><a href="#practica2">P2. Visual Follow Line</a></li>
         <li><a href="#practica3">P3. Obstacle Avoidance</a></li>
         <li><a href="#practica4">P4. Global Navigation</a></li>
+        <li><a href="#practica5">P5. Laser Mapping</a></li>
     </ul>
     
     <h2 id="practica1">P1. Basic Vacuum Cleaner</h2>
@@ -169,6 +170,46 @@
     <h3>Video</h3>
     <video controls width="800">
         <source src="Videos/gpp.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+    </video>
+    <h2 id="practica5">P5. Laser Mapping</h2>
+    <h3>Objetivos</h3>
+    <p>
+        En esta práctica debemos realizar un mapeado de una nave industrial por medio de las mediciones de un lidar instaladas en un robot holonómico del cual podemos mover libremente.
+    </p>
+    <h3>Solución propuesta</h3>
+    <p>
+        Para realizar este ejercicio, no disponemos de un mapa inicial. Debemos usar las detecciones del lidar para detectar obstáculos cercanos y poco a poco deducir el mapa de la habitación. Nos iremos desplazando
+        por la misma para tener mediciones diferentes del mismo obstáculo y poder contrastarlas además de no dejar ninguna zona sin mapear. En resumen, el programa se divide en dos funciones principales:
+    </p>  
+    <p>
+        <b>-MAPEO</b>: En todas las iteraciones recibiremos una medición del laser lidar, indicandonos dónde está el obstáculo más próximo en hasta 360 grados alrededor del robot. Si encontramos un obstáculo,
+        supondremos que todo el camino esta libre hasta ese obstáculo, y si no lo encontramos, supondremos que el camino está libre hasta el rango máximo del laser. Para averiguar a que pixel de nuestro mapa se 
+        refiere cada medición usamos trigonometría sobre las coordenadas relativas de nuestro robot para averiguarlo. Los resultados del lidar pueden tener ruido, y varias mediciones pueden presentar valores 
+        diferentes para el mismo pixel. Para eliminar el ruido, implementamos un modelo probabilistico sensorial, en el cual el mapa que formamos no es discreto, si no que representa las probabilidades de que haya
+        un obstáculo en cada pixel, y la probabilidad aumenta y disminuye con cada medición. Solo consideramos que esta libre u ocupado si la probabilidad pasa de un umbral de certeza (En nuestro caso menor de 0.3
+        para libre y mayor de 0.7 para ocupado). 
+        
+    </p>  
+    <p>
+        <b>-NAVEGACION</b>: Para la navegación de nuestro robot, inicialmente no disponemos de un mapa del lugar, y tenemos que intentar guiar al robot para que explore la habitación de una manera eficiente, y a ser
+        posible que averigüe cuando la ha mapeado por completo. Para ello, he optado por implementar un algoritmo de exploración basado en fronteras, pero simplificado para nuestro caso. El bucle de planificación y
+        ejecución es el siguiente. Primero, usando nuestro mapa, creamos un grid dónde cada casilla representa 10 pixeles. Asignamos a cada casilla un valor dependiendo de su estado. Si hemos detectado al menos un
+        pixel ocupada, será OCCUPIED. Si no hay ningún pixel con obstáculo pero no está explorada del todo, será UNKOWN. Por último, será FREE solo si toda la casilla tiene pixeles libres. Así no infravaloramos los
+        posibles obstáculos que aún no hemos detectado. Una vez creado el grid, buscaremos casillas frontera, es decir, que estén libres pero con casillas inexploradas adyacentes. De entre ellas, elegiremos la más
+        cercana y buscaremos un camino de casillas libres hacía ella con BFS. Una vez planificado, usaremos Waypoint Following para llegar a nuestro objetivo y volver a repetir el bucle. cuando no tengamos más casillas
+        frontera, será porque el mapeo está completo y ya no hay más zonas accesibles sin explorar. Este algoritmo de exploración es eficiente pero se puede mejorar, por ejemplo, agrupando las fronteras y dirigiendonos
+        al grupo más grande en vez de a la frontera más cercana o cambiando el buscador de rutas por uno más eficiente como A*.
+    </p>  
+    <p>
+        Los problemas principales que puede dar este programa tiene que ver con el ruido en la odometría. Aunque en el apartado del mapeo se soluciona de una forma relativamente fácil con el modelo probabilístico, en
+        la navegación puede ser más complejo. Al usar como base un mapa que aún está sujeto a cambios, la percepción del mundo puede cambiar en tiempo de ejecución y dejar nuestro plan de movimiento invalido. Para 
+        solucionarlo, tenemos una lista dónde guardamos todoa las fronteras a dónde no hemos podido llegar por dos motivos principales. El primero, que no hemos encontrado una ruta valida hacia el. El segundo, que
+        en tiempo de ejecución pase mucho tiempo sin llegar a un nuevo waypoint, seguramente porque nos hayamos quedado atascado en un obstáculo.
+    </p>
+    <h3>Video</h3>
+    <video controls width="800">
+        <source src="Videos/mapping.mp4" type="video/mp4">
         Tu navegador no puede reproducir este vídeo.
     </video>
 </body>
