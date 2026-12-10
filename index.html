@@ -225,8 +225,8 @@
     <h3>Solución propuesta</h3>
     <p>
         En este algoritmo usaremos partículas, cada una de las cuales representan una posible posición del robot. Cada una de estas partículas tiene 4 valores. Los 2 primeros representan las coordenadas x e y del
-        robot, el tercero representa el yaw y el cuarto es el peso, que muestra las probabilidades de que la párticula represnte fielmente el estado real del robot respecto a las otras partículas. Como inicialmente
-        no tenemos ninguna evidencia de dónde puede estar la aspiradora, repartimos una gran cantidad de párticulas con valores aleatorios (excepto el peso, que es uniforme) por todos los espacios libres del mapa,
+        robot, el tercero representa el yaw y el cuarto es el peso, que muestra las probabilidades de que la partícula represente fielmente el estado real del robot respecto a las otras partículas. Como inicialmente
+        no tenemos ninguna evidencia de dónde puede estar la aspiradora, repartimos una gran cantidad de partículas con valores aleatorios (excepto el peso, que es uniforme) por todos los espacios libres del mapa,
         es decir, que no esten dentro de obstáculos. Partiendo de esa población inicial, pasaremos una serie de filtros para actualizar el peso de las párticulas, reducir su número, y poco a poco quedarnos con solo
         con las párticulas más probables y así estimando la posición real de la aspiradora. Como necesitamos diversidad de mediciones para estimar con certeca las coordenadas reales, el robot se estará moviendo de
         forma aleatoria por el mapa, yendo hacia delante hasta detectar un obstáculo con el laser, en cuyo caso irá hacia atrás y girará un ángulo aleatorio antes de proseguir su camino. Para que al algoritmo le de
